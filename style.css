@@ -1,0 +1,152 @@
+/* Reset and base styles */
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Orbitron", monospace;
+  background-color: #e6e0e0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  display: flex;
+}
+
+/* Container using flexbox for centering */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  background: #e6e0e0;
+  padding: 50px 30px;
+  border-radius: 15px;
+  box-shadow: 0 0px 10px #6c161e;
+  border: 1px solid #28a745;
+  max-width: 100%;
+  /* rgb(45, 42, 33) */
+}
+
+/* Theme button styling */
+
+.theme-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 10px;
+  margin: 10px;
+  width: 20%;
+  background-color: #e6e0e0;
+}
+
+.theme-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 1px #dc3545;
+}
+
+/* Timer display styled like a digital clock */
+
+#display {
+  font-size: 4em;
+  font-weight: bold;
+  background-color: #000;
+  color: #00ff88;
+  padding: 20px 40px;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  letter-spacing: 5px;
+  border: 3px solid #007bff;
+}
+
+/* button container using flexbox */
+.buttons {
+  display: flex;
+  gap: 20px;
+}
+
+/* base button style */
+button {
+  padding: 12px 24px;
+  font-size: 1.2em;
+  font-family: inherit;
+  border: 0;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: white;
+  font-weight: 700;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.8);
+  position: relative;
+  overflow: hidden;
+}
+
+.dark-theme {
+  background: #0d0a0a;
+  border-color: rgba(49, 27, 27, 0.2);
+  color: white;
+}
+
+button:hover {
+  opacity: 0.8;
+  transform: translateY(-2px) scale(1.05);
+}
+
+#messageBox {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: #333;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 999;
+  margin: 10px 250px;
+}
+#messageBox.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* set specific button color */
+#start {
+  background-color: #28a745;
+}
+
+#stop {
+  background-color: #dc3545;
+}
+
+#reset {
+  background-color: #007bff;
+}
+
+/* Responsive designs for mobile */
+
+@media (max-width: 480px) {
+  button {
+    max-width: 200px;
+    width: 100%;
+  }
+
+  .buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #display {
+    padding: 15px 30px;
+    font-size: 2.5em;
+    letter-spacing: 2px;
+  }
+}
